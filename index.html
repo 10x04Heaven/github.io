@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOI's WORLD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: #f8f4ec;
+      color: #3a2f1f;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 부드러운 아이보리 + 금색 그라데이션 배경 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+        linear-gradient(135deg, #faf7f0 0%, #f5efe4 50%, #f0e8d8 100%);
+      z-index: -2;
+    }
+
+    /* 장식용 금색 반짝임 */
+    .sparkle {
+      position: fixed;
+      width: 4px; height: 4px;
+      background: #d4af37;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: float 8s infinite ease-in-out;
+      z-index: -1;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-30px) scale(1.2); opacity: 0.7; }
+    }
+
+    /* 메인 컨테이너 */
+    .main-view, .section-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+    .section-view { display: none; }
+
+    .subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 6px;
+      color: #a68b4b;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 400;
+      color: #2c2416;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .tagline {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #5c4a32;
+      max-width: 600px;
+      margin-bottom: 60px;
+      line-height: 1.6;
+    }
+
+    /* 메뉴 그리드 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .menu-card {
+      background: rgba(255, 252, 247, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 36px 24px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: #d4af37;
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.15);
+    }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #2c2416;
+      margin-bottom: 8px;
+    }
+    .menu-card p {
+      font-size: 0.95rem;
+      color: #8a7355;
+      font-style: italic;
+    }
+
+    /* 섹션 페이지 공통 */
+    .back-btn {
+      position: absolute;
+      top: 30px; left: 30px;
+      background: none;
+      border: 1px solid #d4af37;
+      color: #a68b4b;
+      padding: 10px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .back-btn:hover {
+      background: #d4af37;
+      color: #fff;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 20px;
+      color: #2c2416;
+    }
+    .section-content {
+      max-width: 700px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #5c4a32;
+    }
+
+    @media (max-width: 768px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .back-btn { top: 15px; left: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 장식 반짝임 -->
+  <div class="sparkle" style="top:15%; left:10%; animation-delay:0s;"></div>
+  <div class="sparkle" style="top:30%; left:80%; animation-delay:1s;"></div>
+  <div class="sparkle" style="top:70%; left:20%; animation-delay:2s;"></div>
+  <div class="sparkle" style="top:50%; left:60%; animation-delay:3s;"></div>
+  <div class="sparkle" style="top:20%; left:50%; animation-delay:4s;"></div>
+  <div class="sparkle" style="top:80%; left:75%; animation-delay:5s;"></div>
+
+  <!-- 메인 랜딩 -->
+  <div class="main-view" id="main">
+    <div class="subtitle">A Quiet Realm of Stories & Dreams</div>
+    <h1>KOI's WORLD</h1>
+    <p class="tagline">아이보리 빛 아래, 금빛으로 쓰인 작은 세계.<br>당신의 이야기가 시작되는 곳.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="showSection('about')">
+        <h3>ABOUT ME</h3>
+        <p>나를 소개합니다</p>
+      </div>
+      <div class="menu-card" onclick="showSection('dream')">
+        <h3>MY DREAM</h3>
+        <p>꿈꾸는 것들</p>
+      </div>
+      <div class="menu-card" onclick="showSection('character')">
+        <h3>CHARACTER PROMPT</h3>
+        <p>캐릭터들의 기록</p>
+      </div>
+      <div class="menu-card" onclick="showSection('plot')">
+        <h3>KOI's PLOT</h3>
+        <p>이야기와 플롯</p>
+      </div>
+      <div class="menu-card" onclick="showSection('people')">
+        <h3>MY PEOPLE</h3>
+        <p>소중한 사람들</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 각 섹션 (지금은 플레이스홀더) -->
+  <div class="section-view" id="about">
+    <button class="back-btn" onclick="showMain()">← MAIN</button>
+    <h2 class="section-title">ABOUT ME</h2>
+    <div class="section-content">
+      <p>여기에 자기소개를 적어주세요.<br>나중에 세부 내용을 채워 넣으면 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="section-view" id="dream">
+    <button class="back-btn" onclick="showMain()">← MAIN</button>
+    <h2 class="section-title">MY DREAM</h2>
+    <div class="section-content">
+      <p>꿈과 목표를 담아주세요.</p>
+    </div>
+  </div>
+
+  <div class="section-view" id="character">
+    <button class="back-btn" onclick="showMain()">← MAIN</button>
+    <h2 class="section-title">CHARACTER PROMPT</h2>
+    <div class="section-content">
+      <p>캐릭터 프롬프트를 모아두는 공간입니다.</p>
+    </div>
+  </div>
+
+  <div class="section-view" id="plot">
+    <button class="back-btn" onclick="showMain()">← MAIN</button>
+    <h2 class="section-title">KOI's PLOT</h2>
+    <div class="section-content">
+      <p>이야기와 플롯을 기록하는 곳.</p>
+    </div>
+  </div>
+
+  <div class="section-view" id="people">
+    <button class="back-btn" onclick="showMain()">← MAIN</button>
+    <h2 class="section-title">MY PEOPLE</h2>
+    <div class="section-content">
+      <p>소중한 사람들을 소개하는 공간입니다.</p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.getElementById('main').style.display = 'none';
+      document.querySelectorAll('.section-view').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'flex';
+    }
+    function showMain() {
+      document.querySelectorAll('.section-view').forEach(s => s.style.display = 'none');
+      document.getElementById('main').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
