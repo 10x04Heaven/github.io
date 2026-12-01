@@ -66,3 +66,33 @@ content:
       - { name: edgar_clothes, label: 에드가 의상 프롬프트, type: text }
       - { name: edgar_negative, label: 에드가 필수 네거티브 프롬프트, type: text }
       - { name: footer, label: 하단 문구, type: string }
+
+
+  - name: koi-plot
+    label: KOI's PLOT 서재
+    type: file
+    path: data/koi-plot.json
+    format: json
+    fields:
+      - name: books
+        label: 책 목록
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 책 제목, type: string, required: true }
+          - { name: description, label: 소개 문구, type: text }
+          - { name: url, label: 플롯 링크, type: string, required: true }
+          - name: color
+            label: 책 색상
+            type: select
+            options:
+              values:
+                - { value: auto, label: 자동 배정 }
+                - { value: platinum, label: 백금색 }
+                - { value: gold, label: 금색 }
+                - { value: ivory, label: 아이보리 }
+                - { value: burgundy, label: 버건디 }
+                - { value: emerald, label: 에메랄드 }
+                - { value: blue, label: 미드나이트 블루 }
+                - { value: black, label: 앤티크 블랙 }
+                - { value: rose, label: 더스티 로즈 }
