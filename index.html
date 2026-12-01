@@ -142,7 +142,7 @@
     }
     .menu {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
     .menu a {
@@ -208,13 +208,11 @@
     }
     @media (max-width: 720px) {
       .menu { grid-template-columns: repeat(2, 1fr); }
-      .menu a:last-child { grid-column: 1 / -1; }
       .frame { padding: 38px 22px; }
       .subtitle { margin-bottom: 28px; }
     }
     @media (max-width: 380px) {
       .menu { grid-template-columns: 1fr; }
-      .menu a:last-child { grid-column: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -231,9 +229,8 @@
       <nav class="menu" aria-label="Main menu">
         <a href="about.html" data-page="ABOUT ME"><span>ABOUT ME</span></a>
         <a href="my-dream.html" data-page="MY DREAM"><span>MY DREAM</span></a>
-        <a href="#character-prompt" data-page="CHARACTER PROMPT"><span>CHARACTER<br>PROMPT</span></a>
+        <a href="character-prompt.html" data-page="CHARACTER PROMPT"><span>CHARACTER<br>PROMPT</span></a>
         <a href="#kois-plot" data-page="KOI's PLOT"><span>KOI's PLOT</span></a>
-        <a href="#my-people" data-page="MY PEOPLE"><span>MY PEOPLE</span></a>
       </nav>
       <div class="footnote">✦ &nbsp; EST. IN A WORLD OF WONDER &nbsp; ✦</div>
     </section>
