@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17120f">
+  <title>KOI's WORLD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Marcellus&display=swap');
+
+    :root {
+      --ivory: #fff8e9;
+      --gold: #d9b875;
+      --pale-gold: #f4dfad;
+      --ink: #2a211b;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(120, 83, 51, .30), transparent 48%),
+        radial-gradient(ellipse at 12% 12%, rgba(216, 177, 112, .16), transparent 34%),
+        linear-gradient(135deg, #100d0c 0%, #292019 48%, #100d0c 100%);
+    }
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: -30%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      opacity: .55;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,235,184,.16) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(255,245,211,.2) 0 1px, transparent 2px),
+        radial-gradient(circle at 45% 80%, rgba(214,174,105,.22) 0 1.5px, transparent 2.5px);
+      background-size: 120px 130px, 170px 180px, 230px 210px;
+      animation: star-drift 34s linear infinite;
+    }
+    body::after {
+      background:
+        radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,.42) 100%),
+        linear-gradient(115deg, transparent 38%, rgba(255,239,198,.035) 48%, transparent 58%);
+      animation: veil 12s ease-in-out infinite alternate;
+    }
+    .scene {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 22px;
+      isolation: isolate;
+    }
+    .scene::before {
+      content: "";
+      position: absolute;
+      width: min(76vw, 820px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(221, 188, 128, .17);
+      border-radius: 50%;
+      box-shadow: 0 0 80px rgba(214,177,111,.07), inset 0 0 80px rgba(214,177,111,.04);
+      animation: halo 22s linear infinite;
+      z-index: -1;
+    }
+    .scene::after {
+      content: "✧";
+      position: absolute;
+      top: 9%;
+      right: 13%;
+      color: rgba(246, 221, 168, .75);
+      font-size: 25px;
+      text-shadow: 0 0 18px #f5d99b;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .frame {
+      width: min(100%, 940px);
+      padding: clamp(28px, 5vw, 58px);
+      text-align: center;
+      border: 1px solid rgba(223, 191, 135, .55);
+      outline: 1px solid rgba(223, 191, 135, .16);
+      outline-offset: 9px;
+      background: linear-gradient(145deg, rgba(255,249,232,.075), rgba(255,249,232,.018) 45%, rgba(185,137,76,.055));
+      box-shadow: 0 25px 100px rgba(0,0,0,.42), inset 0 0 65px rgba(238,210,158,.035);
+      backdrop-filter: blur(5px);
+      position: relative;
+    }
+    .frame::before, .frame::after {
+      content: "✦";
+      position: absolute;
+      color: var(--pale-gold);
+      font-size: 19px;
+      text-shadow: 0 0 16px rgba(255,224,161,.8);
+    }
+    .frame::before { top: 12px; left: 15px; }
+    .frame::after { bottom: 12px; right: 15px; }
+    .eyebrow {
+      color: var(--pale-gold);
+      font-family: Marcellus, serif;
+      font-size: 10px;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      opacity: .9;
+      margin-bottom: 17px;
+    }
+    h1 {
+      margin: 0;
+      color: var(--ivory);
+      font-family: Marcellus, 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 8.4vw, 86px);
+      font-weight: 400;
+      letter-spacing: .075em;
+      line-height: 1.08;
+      text-shadow: 0 2px 22px rgba(255,224,170,.23), 0 0 55px rgba(214,177,111,.18);
+    }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto 18px;
+      color: var(--gold);
+      font-size: 17px;
+    }
+    .ornament span {
+      width: min(18vw, 115px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .subtitle {
+      margin: 0 0 37px;
+      color: rgba(255,248,233,.75);
+      font-size: clamp(15px, 2vw, 19px);
+      font-style: italic;
+      letter-spacing: .09em;
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .menu a {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 9px;
+      color: var(--ivory);
+      text-decoration: none;
+      border: 1px solid rgba(220, 187, 128, .43);
+      background: linear-gradient(160deg, rgba(255,248,229,.09), rgba(255,248,229,.025));
+      font-family: Marcellus, serif;
+      font-size: clamp(9px, 1.15vw, 12px);
+      letter-spacing: .12em;
+      line-height: 1.65;
+      transition: transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu a::before {
+      content: "";
+      position: absolute;
+      top: -80%; left: -60%;
+      width: 45%; height: 260%;
+      transform: rotate(25deg);
+      background: linear-gradient(90deg, transparent, rgba(255,244,211,.22), transparent);
+      transition: left .65s ease;
+    }
+    .menu a:hover, .menu a:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--pale-gold);
+      background: rgba(218,184,117,.13);
+      box-shadow: 0 8px 30px rgba(218,184,117,.13), inset 0 0 20px rgba(218,184,117,.07);
+      outline: none;
+    }
+    .menu a:hover::before { left: 130%; }
+    .menu a span { position: relative; z-index: 1; }
+    .footnote {
+      margin-top: 34px;
+      color: rgba(244,223,173,.57);
+      font-size: 12px;
+      letter-spacing: .16em;
+    }
+    .spark {
+      position: fixed;
+      z-index: 2;
+      pointer-events: none;
+      color: #f7e4b9;
+      text-shadow: 0 0 10px #f2d38f, 0 0 22px rgba(255,226,166,.7);
+      animation: rise var(--duration, 8s) linear infinite;
+      opacity: 0;
+    }
+    @keyframes star-drift { to { transform: translate3d(4%, -3%, 0) rotate(8deg); } }
+    @keyframes veil { from { opacity: .45; transform: translateX(-2%); } to { opacity: .9; transform: translateX(2%); } }
+    @keyframes halo { to { transform: rotate(360deg); } }
+    @keyframes twinkle { 0%,100% { opacity:.35; transform:scale(.8) rotate(0); } 50% { opacity:1; transform:scale(1.25) rotate(20deg); } }
+    @keyframes rise {
+      0% { transform: translateY(20px) scale(.55) rotate(0); opacity: 0; }
+      15% { opacity: .8; }
+      75% { opacity: .55; }
+      100% { transform: translateY(-110vh) scale(1.15) rotate(110deg); opacity: 0; }
+    }
+    @media (max-width: 720px) {
+      .menu { grid-template-columns: repeat(2, 1fr); }
+      .menu a:last-child { grid-column: 1 / -1; }
+      .frame { padding: 38px 22px; }
+      .subtitle { margin-bottom: 28px; }
+    }
+    @media (max-width: 380px) {
+      .menu { grid-template-columns: 1fr; }
+      .menu a:last-child { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <section class="frame" aria-label="KOI's WORLD welcome page">
+      <div class="eyebrow">A little universe of imagination</div>
+      <h1>KOI's WORLD</h1>
+      <div class="ornament" aria-hidden="true"><span></span>✧ ❖ ✧<span></span></div>
+      <p class="subtitle">Where dreams bloom, and stories come alive.</p>
+      <nav class="menu" aria-label="Main menu">
+        <a href="about.html" data-page="ABOUT ME"><span>ABOUT ME</span></a>
+        <a href="my-dream.html" data-page="MY DREAM"><span>MY DREAM</span></a>
+        <a href="#character-prompt" data-page="CHARACTER PROMPT"><span>CHARACTER<br>PROMPT</span></a>
+        <a href="#kois-plot" data-page="KOI's PLOT"><span>KOI's PLOT</span></a>
+        <a href="#my-people" data-page="MY PEOPLE"><span>MY PEOPLE</span></a>
+      </nav>
+      <div class="footnote">✦ &nbsp; EST. IN A WORLD OF WONDER &nbsp; ✦</div>
+    </section>
+  </main>
+  <script>
+    // Floating golden particles: lightweight CSS animations, no GIF file required.
+    const symbols = ["✧", "✦", "·", "✴"];
+    for (let i = 0; i < 24; i++) {
+      const particle = document.createElement("span");
+      particle.className = "spark";
+      particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.top = (65 + Math.random() * 55) + "vh";
+      particle.style.fontSize = (8 + Math.random() * 13) + "px";
+      particle.style.setProperty("--duration", (7 + Math.random() * 11) + "s");
+      particle.style.animationDelay = (-Math.random() * 16) + "s";
+      document.body.appendChild(particle);
+    }
+
+  </script>
+</body>
+</html>
